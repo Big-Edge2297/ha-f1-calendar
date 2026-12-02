@@ -1,0 +1,64 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A calendar with this name already exists."
+    },
+    "error": {
+      "cannot_connect": "Could not reach the F1 schedule service. Check your internet connection and try again.",
+      "no_sessions": "Pick at least one type of session."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Calendar name",
+          "session_types": "Sessions to include"
+        },
+        "data_description": {
+          "name": "Shown as the name of the calendar in Home Assistant.",
+          "session_types": "Only the sessions you pick are added to the calendar. You can change this later."
+        },
+        "description": "Adds every Formula 1 session of this season and the next to a calendar, with official start times shown in your time zone.",
+        "title": "Set up your F1 calendar"
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "schedule": {
+        "name": "Schedule"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not fetch the F1 schedule and no cached copy is available."
+    }
+  },
+  "options": {
+    "error": {
+      "no_sessions": "Pick at least one type of session."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "session_types": "Sessions to include"
+        },
+        "data_description": {
+          "session_types": "Only the sessions you pick are added to the calendar."
+        },
+        "title": "Choose sessions"
+      }
+    }
+  },
+  "selector": {
+    "session_types": {
+      "options": {
+        "practice": "Practice sessions (FP1, FP2, FP3)",
+        "qualifying": "Qualifying",
+        "race": "Grand Prix (main race)",
+        "sprint": "Sprint race",
+        "sprint_qualifying": "Sprint qualifying"
+      }
+    }
+  }
+}

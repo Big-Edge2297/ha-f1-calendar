@@ -1,0 +1,13 @@
+{
+  "domain": "f1_calendar",
+  "name": "F1 Race Calendar",
+  "categories": ["productivity_information.calendars_todos"],
+  "codeowners": ["@Big-Edge2297"],
+  "config_flow": true,
+  "documentation": "https://github.com/Big-Edge2297/ha-f1-calendar",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Big-Edge2297/ha-f1-calendar/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

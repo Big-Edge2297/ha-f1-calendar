@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="256" viewBox="0 0 800 256">
+  <image href="icon.svg" x="0" y="0" width="256" height="256"/>
+  <g transform="skewX(-10)">
+    <text x="300" y="128" font-family="Archivo Black" font-size="92" fill="#ffffff">F1 RACE</text>
+    <text x="316" y="216" font-family="Archivo Black" font-size="70" fill="#ff4b3a">CALENDAR</text>
+  </g>
+</svg>
