@@ -1,26 +1,18 @@
+# **F1 Race Calendar**
+
+<p align="center">
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![GitHub release](https://img.shields.io/github/v/release/Big-Edge2297/ha-f1-calendar?style=flat-square)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/total?style=flat-square&label=downloads)](https://github.com/Big-Edge2297/ha-f1-calendar/releases)
+[![Latest release downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/latest/total?style=flat-square&label=latest%20release)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
+[![Validate](https://img.shields.io/github/actions/workflow/status/Big-Edge2297/ha-f1-calendar/validate.yml?branch=main&style=flat-square&label=validate)](https://github.com/Big-Edge2297/ha-f1-calendar/actions/workflows/validate.yml)
+
+</p>
+
 <p align="center">
   <img src=".github/assets/banner.png" alt="F1 Race Calendar for Home Assistant" width="100%">
 </p>
-
-<p align="center">
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/releases"><img src="https://img.shields.io/github/v/release/Big-Edge2297/ha-f1-calendar?style=for-the-badge&color=e8231d" alt="Release"></a>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white" alt="Marketplace / HACS"></a>
-  <img src="https://img.shields.io/badge/Home%20Assistant-2026.3%2B-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2026.3+">
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/releases"><img src="https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/total?style=for-the-badge&color=15151e" alt="Downloads"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Big-Edge2297/ha-f1-calendar?style=for-the-badge&color=15151e" alt="License"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Big-Edge2297/ha-f1-calendar/validate.yml?branch=main&label=hassfest%20%26%20HACS&logo=githubactions&logoColor=white" alt="Validate"></a>
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/Big-Edge2297/ha-f1-calendar/tests.yml?branch=main&label=tests&logo=pytest&logoColor=white" alt="Tests"></a>
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/actions/workflows/lint.yml"><img src="https://img.shields.io/github/actions/workflow/status/Big-Edge2297/ha-f1-calendar/lint.yml?branch=main&label=ruff&logo=ruff&logoColor=white" alt="Lint"></a>
-  <a href="https://github.com/Big-Edge2297/ha-f1-calendar/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Big-Edge2297/ha-f1-calendar/codeql.yml?branch=main&label=CodeQL&logo=github" alt="CodeQL"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/Big-Edge2297/ha-f1-calendar"><img src="https://api.scorecard.dev/projects/github.com/Big-Edge2297/ha-f1-calendar/badge" alt="OpenSSF Scorecard"></a>
-  <img src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14">
-  <img src="https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot&logoColor=white" alt="Dependabot">
-</p>
-
----
 
 **F1 Race Calendar** puts every Formula 1 session into a local Home Assistant
 calendar: practice, sprint qualifying, sprint, qualifying and the Grand Prix

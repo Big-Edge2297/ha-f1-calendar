@@ -6,13 +6,12 @@ from typing import Any
 
 import aiohttp
 from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.f1_calendar.const import CONF_SESSION_TYPES, DOMAIN
+from custom_components.f1_calendar.diagnostics import (
+    async_get_config_entry_diagnostics,
+)
 from homeassistant.components.calendar import DOMAIN as CALENDAR_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_NAME
@@ -190,13 +189,12 @@ async def test_fetched_schedule_is_saved_and_entry_removal_cleans_up(
 
 async def test_diagnostics(
     hass: HomeAssistant,
-    hass_client: ClientSessionGenerator,
     mock_api: AiohttpClientMocker,
     config_entry: MockConfigEntry,
 ) -> None:
     """Diagnostics report the cache and session counts."""
     await _setup(hass, config_entry)
-    result = await get_diagnostics_for_config_entry(hass, hass_client, config_entry)
+    result = await async_get_config_entry_diagnostics(hass, config_entry)
     assert result["last_update_success"] is True
     assert result["cached_seasons"] == {"2026": 3}
     assert result["sessions_by_type"] == {

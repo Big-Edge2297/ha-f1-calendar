@@ -6,11 +6,7 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import (
-    ConfigFlow,
-    ConfigFlowResult,
-    OptionsFlowWithReload,
-)
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -103,7 +99,7 @@ class F1CalendarConfigFlow(ConfigFlow, domain=DOMAIN):
         return F1CalendarOptionsFlow()
 
 
-class F1CalendarOptionsFlow(OptionsFlowWithReload):
+class F1CalendarOptionsFlow(OptionsFlow):
     """Change which sessions are shown."""
 
     async def async_step_init(
