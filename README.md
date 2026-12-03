@@ -209,7 +209,7 @@ ruff check . && ruff format --check .
 ```
 
 Each push and pull request runs hassfest, the Marketplace (HACS) validation,
-Ruff, the tests, CodeQL and dependency review. Dependabot keeps GitHub Actions
+Ruff, the tests and CodeQL. Dependabot keeps GitHub Actions
 and test dependencies up to date. See [SECURITY.md](SECURITY.md) to report a
 vulnerability.
 

@@ -30,5 +30,4 @@ To help you judge its risk:
 - It stores a copy of the schedule in Home Assistant's `.storage` folder so the
   calendar works offline.
 - It has no Python dependencies beyond Home Assistant itself.
-- Code scanning (CodeQL), dependency review, Dependabot and OpenSSF Scorecard
-  run on this repository.
+- Code scanning (CodeQL) and Dependabot run on this repository.
