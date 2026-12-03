@@ -18,7 +18,7 @@ from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .conftest import season_url
+from .conftest import openf1_url, season_url
 
 ENTITY_ID = "calendar.f1_calendar"
 
@@ -132,6 +132,8 @@ async def test_setup_retries_without_api_or_cache(
     """Setup is retried later when nothing can be loaded."""
     for year in (2025, 2026, 2027):
         aioclient_mock.get(season_url(year), exc=aiohttp.ClientError())
+    for endpoint in ("meetings", "sessions"):
+        aioclient_mock.get(openf1_url(endpoint), exc=aiohttp.ClientError())
     config_entry.add_to_hass(hass)
     await hass.config_entries.async_setup(config_entry.entry_id)
     assert config_entry.state is ConfigEntryState.SETUP_RETRY
@@ -158,6 +160,8 @@ async def test_cache_is_used_when_api_is_down(
         aioclient_mock.get(season_url(year), exc=aiohttp.ClientError())
     # The previous season is not cached, so it is requested too.
     aioclient_mock.get(season_url(2025), exc=aiohttp.ClientError())
+    for endpoint in ("meetings", "sessions"):
+        aioclient_mock.get(openf1_url(endpoint), exc=aiohttp.ClientError())
 
     await _setup(hass, config_entry)
     assert config_entry.state is ConfigEntryState.LOADED

@@ -15,7 +15,7 @@
         },
         "data_description": {
           "name": "Shown as the name of the calendar in Home Assistant.",
-          "session_types": "Only the sessions you pick are added to the calendar. You can change this later."
+          "session_types": "Only the sessions you pick are added to the calendar. Pre-season testing comes from OpenF1. You can change this later."
         },
         "description": "Adds every Formula 1 session of this season and the next to a calendar, with official start times shown in your time zone.",
         "title": "Set up your F1 calendar"
@@ -31,7 +31,7 @@
   },
   "exceptions": {
     "update_failed": {
-      "message": "Could not fetch the F1 schedule and no cached copy is available."
+      "message": "Could not fetch the F1 schedule from Jolpica F1 or OpenF1, and no cached copy is available."
     }
   },
   "options": {
@@ -57,7 +57,8 @@
         "qualifying": "Qualifying",
         "race": "Grand Prix (main race)",
         "sprint": "Sprint race",
-        "sprint_qualifying": "Sprint qualifying"
+        "sprint_qualifying": "Sprint qualifying",
+        "testing": "Pre-season testing (from OpenF1)"
       }
     }
   }

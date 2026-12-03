@@ -15,18 +15,20 @@
 </p>
 
 **F1 Race Calendar** puts every Formula 1 session into a local Home Assistant
-calendar: practice, sprint qualifying, sprint, qualifying and the Grand Prix
-itself. Start times come from the official race schedule and show up in your own
-time zone. You pick which sessions you care about.
+calendar: practice, sprint qualifying, sprint, qualifying, the Grand Prix itself
+and, if you want, pre-season testing. Start times come from the official race
+schedule and show up in your own time zone. You pick which sessions you care about.
 
 ## ✨ Features
 
 - 🏁 **One calendar entity** with every session of last, this and next season
 - ✅ **Pick your sessions**: practice (FP1–FP3), qualifying, sprint qualifying,
-  sprint race, Grand Prix, in any combination
+  sprint race, Grand Prix and pre-season testing, in any combination
 - 🕒 **Your time zone**: official UTC start times, shown in local time
 - 🔁 **Stays up to date**: checks for schedule changes every 6 hours, and the next
   season appears as soon as it's announced
+- 🛟 **Two data sources**: if the main schedule source doesn't have a season yet
+  or can't be reached, the integration falls back to OpenF1
 - 📴 **Works offline**: the schedule is cached, so the calendar survives restarts
   without internet
 - 🧩 **Several calendars**: add the integration more than once, for example a
@@ -76,6 +78,7 @@ Or go to **Settings → Devices & services → Add integration** and search for
 | Sprint qualifying | Sprint qualifying (called Sprint Shootout in 2023) |
 | Sprint race | The Saturday sprint |
 | Grand Prix | The main race on Sunday |
+| Pre-season testing | Each day of the official pre-season tests (from OpenF1, off by default) |
 
 To change your choice later, open the integration and select **Configure**.
 
@@ -158,17 +161,28 @@ Or add the built-in **Calendar card** to see the whole season.
 <details>
 <summary><b>Where does the data come from?</b></summary>
 
-From the free [Jolpica F1 API](https://github.com/jolpica/jolpica-f1), the
+Mainly from the free [Jolpica F1 API](https://github.com/jolpica/jolpica-f1), the
 community-run successor to the Ergast API. It publishes the official session
 times from the F1 calendar. The integration asks for this season and the next
 every 6 hours, and for last season once.
+
+[OpenF1](https://openf1.org) is used only when it's needed:
+
+- for **pre-season testing**, which Jolpica doesn't have, when you've picked it
+- for any season **Jolpica hasn't published yet** or can't deliver, such as next
+  season before it's added there
+
+When Jolpica adds a season, the calendar switches over to it automatically, and
+the events stay the same instead of appearing twice. Events from OpenF1 say so in
+their description, because their times may still change. Both services are free
+and need no account.
 </details>
 
 <details>
 <summary><b>Next season isn't showing yet.</b></summary>
 
 It appears automatically once the season's calendar has been announced and added
-to the API, usually in the autumn before.
+to Jolpica or OpenF1. OpenF1 usually has it soon after F1 announces it.
 </details>
 
 <details>
@@ -181,8 +195,8 @@ integration, select **⋮ → Reload**.
 <details>
 <summary><b>Why does an event end at an odd time?</b></summary>
 
-The schedule only publishes start times, so end times are typical session
-lengths. Red flags and delays aren't reflected.
+Jolpica only publishes start times, so end times are typical session lengths.
+Events from OpenF1 use its end times. Red flags and delays aren't reflected.
 </details>
 
 ## 🛠️ Development
@@ -213,7 +227,7 @@ vulnerability.
 This is an unofficial project and isn't associated in any way with the
 Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD
 CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One
-Licensing B.V. Schedule data is provided by the Jolpica F1 project.
+Licensing B.V. Schedule data is provided by the Jolpica F1 project and OpenF1.
 
 ## 📄 License
 

@@ -24,8 +24,9 @@ advisory is published and you're credited unless you'd rather not be.
 
 To help you judge its risk:
 
-- It makes outgoing HTTPS requests to `api.jolpi.ca` only, to read the public
-  Formula 1 schedule. No account, API key or personal data is sent.
+- It makes outgoing HTTPS requests to `api.jolpi.ca`, and to `api.openf1.org`
+  when testing days are picked or a season is missing from Jolpica, to read the
+  public Formula 1 schedule. No account, API key or personal data is sent.
 - It stores a copy of the schedule in Home Assistant's `.storage` folder so the
   calendar works offline.
 - It has no Python dependencies beyond Home Assistant itself.

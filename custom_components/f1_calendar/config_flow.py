@@ -19,7 +19,13 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import dt as dt_util
 
 from .api import F1ApiError, F1ScheduleClient
-from .const import ALL_SESSION_TYPES, CONF_SESSION_TYPES, DEFAULT_NAME, DOMAIN
+from .const import (
+    ALL_SESSION_TYPES,
+    CONF_SESSION_TYPES,
+    DEFAULT_NAME,
+    DEFAULT_SESSION_TYPES,
+    DOMAIN,
+)
 from .coordinator import F1CalendarConfigEntry
 
 SESSION_SELECTOR = SelectSelector(
@@ -44,6 +50,22 @@ def _ordered(selected: list[str]) -> list[str]:
     return [session for session in ALL_SESSION_TYPES if session in selected]
 
 
+async def _async_can_connect(client: F1ScheduleClient) -> bool:
+    """Return True when at least one schedule source answers."""
+    year = dt_util.now().year
+    try:
+        await client.async_get_races(year)
+    except F1ApiError:
+        pass
+    else:
+        return True
+    try:
+        await client.async_get_openf1(year)
+    except F1ApiError:
+        return False
+    return True
+
+
 class F1CalendarConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the setup of an F1 calendar."""
 
@@ -62,12 +84,10 @@ class F1CalendarConfigFlow(ConfigFlow, domain=DOMAIN):
 
             if not selected:
                 errors[CONF_SESSION_TYPES] = "no_sessions"
-            else:
-                client = F1ScheduleClient(async_get_clientsession(self.hass))
-                try:
-                    await client.async_get_races(dt_util.now().year)
-                except F1ApiError:
-                    errors["base"] = "cannot_connect"
+            elif not await _async_can_connect(
+                F1ScheduleClient(async_get_clientsession(self.hass))
+            ):
+                errors["base"] = "cannot_connect"
 
             if not errors:
                 return self.async_create_entry(
@@ -84,7 +104,7 @@ class F1CalendarConfigFlow(ConfigFlow, domain=DOMAIN):
                 ): TextSelector(),
                 vol.Required(
                     CONF_SESSION_TYPES,
-                    default=defaults.get(CONF_SESSION_TYPES, ALL_SESSION_TYPES),
+                    default=defaults.get(CONF_SESSION_TYPES, DEFAULT_SESSION_TYPES),
                 ): SESSION_SELECTOR,
             }
         )
@@ -113,7 +133,9 @@ class F1CalendarOptionsFlow(OptionsFlow):
                 return self.async_create_entry(data={CONF_SESSION_TYPES: selected})
             errors[CONF_SESSION_TYPES] = "no_sessions"
 
-        current = self.config_entry.options.get(CONF_SESSION_TYPES, ALL_SESSION_TYPES)
+        current = self.config_entry.options.get(
+            CONF_SESSION_TYPES, DEFAULT_SESSION_TYPES
+        )
         return self.async_show_form(
             step_id="init", data_schema=_sessions_schema(current), errors=errors
         )

@@ -13,7 +13,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from .api import F1Session
-from .const import ALL_SESSION_TYPES, ATTRIBUTION, CONF_SESSION_TYPES, DOMAIN
+from .const import ATTRIBUTION, CONF_SESSION_TYPES, DEFAULT_SESSION_TYPES, DOMAIN
 from .coordinator import F1CalendarConfigEntry, F1CalendarCoordinator
 
 PARALLEL_UPDATES = 0
@@ -60,7 +60,7 @@ class F1CalendarEntity(CoordinatorEntity[F1CalendarCoordinator], CalendarEntity)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
-            manufacturer="Jolpica F1",
+            manufacturer="Jolpica F1 and OpenF1",
             model="Race weekend schedule",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://github.com/jolpica/jolpica-f1",
@@ -69,7 +69,7 @@ class F1CalendarEntity(CoordinatorEntity[F1CalendarCoordinator], CalendarEntity)
     @property
     def _selected_types(self) -> set[str]:
         """Return the session types the user picked."""
-        return set(self._entry.options.get(CONF_SESSION_TYPES, ALL_SESSION_TYPES))
+        return set(self._entry.options.get(CONF_SESSION_TYPES, DEFAULT_SESSION_TYPES))
 
     def _sessions(self) -> list[F1Session]:
         """Return the sessions that match the user's selection."""

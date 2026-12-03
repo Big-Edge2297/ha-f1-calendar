@@ -21,9 +21,15 @@ async def async_get_config_entry_diagnostics(
         "last_update_success": coordinator.last_update_success,
         "last_fetched": coordinator.last_fetched,
         "failed_seasons": coordinator.failed_seasons,
+        "failed_openf1_seasons": coordinator.failed_openf1,
         "cached_seasons": {
             season: len(races) for season, races in coordinator.seasons.items()
         },
+        "cached_openf1_seasons": {
+            season: len(data.get("sessions", []))
+            for season, data in coordinator.openf1.items()
+        },
+        "sources": coordinator.sources,
         "sessions_by_type": dict(
             Counter(session.session_type.value for session in sessions)
         ),

@@ -12,7 +12,7 @@ from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from .conftest import season_url
+from .conftest import mock_openf1, openf1_url, season_url
 
 
 async def test_user_flow(hass: HomeAssistant, mock_api: AiohttpClientMocker) -> None:
@@ -55,6 +55,7 @@ async def test_user_flow_cannot_connect_then_recovers(
 ) -> None:
     """An unreachable API shows an error and the user can retry."""
     aioclient_mock.get(season_url(2026), exc=aiohttp.ClientError())
+    aioclient_mock.get(openf1_url("meetings"), exc=aiohttp.ClientError())
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
     )
@@ -67,6 +68,7 @@ async def test_user_flow_cannot_connect_then_recovers(
     aioclient_mock.get(season_url(2025), json={"MRData": {"RaceTable": {"Races": []}}})
     aioclient_mock.get(season_url(2026), json=season_2026)
     aioclient_mock.get(season_url(2027), json={"MRData": {"RaceTable": {"Races": []}}})
+    mock_openf1(aioclient_mock, {})
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_NAME: "F1", CONF_SESSION_TYPES: ["race"]}
     )

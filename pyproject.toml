@@ -1,6 +1,6 @@
 [project]
 name = "ha-f1-calendar"
-version = "0.1.0"
+version = "0.2.0"
 description = "Home Assistant custom integration: Formula 1 session calendar"
 requires-python = ">=3.13"
 license = "MIT"
