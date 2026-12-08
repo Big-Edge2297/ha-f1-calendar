@@ -2,7 +2,7 @@
 
 <p align="center">
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration)
 [![GitHub release](https://img.shields.io/github/v/release/Big-Edge2297/ha-f1-calendar?style=flat-square)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/total?style=flat-square&label=downloads)](https://github.com/Big-Edge2297/ha-f1-calendar/releases)
 [![Latest release downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/latest/total?style=flat-square&label=latest%20release)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
@@ -42,26 +42,29 @@ schedule and show up in your own time zone. You pick which sessions you care abo
 
 ### Marketplace (recommended)
 
-Home Assistant 2026.11 and later has the Marketplace (formerly HACS) built in.
+F1 Race Calendar installs through the Home Assistant Marketplace, built into Home Assistant 2026.11 and newer:
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration)
 
 Or by hand:
 
-1. Go to **Settings → Marketplace**.
-2. Open the **⋮** menu → **Custom repositories**.
-3. Add `https://github.com/Big-Edge2297/ha-f1-calendar` with the type
-   **Integration**.
-4. Find **F1 Race Calendar** and select **Download**.
+1. Go to **Settings → Marketplace**, open the **⋮** menu and choose **Custom repositories**.
+2. Add `https://github.com/Big-Edge2297/ha-f1-calendar` with the type **Integration**.
+3. Open **F1 Race Calendar** and install it.
+4. Set it up as below. Updates need a restart of Home Assistant.
 
-On Home Assistant 2026.10 or older, do the same in HACS, then restart Home
-Assistant.
+Installed it through HACS before? Nothing to do: when you update to 2026.11, the Marketplace takes over, and the integration stays installed and keeps getting updates.
 
 ### Manual
 
-1. Download `f1_calendar.zip` from the
-   [latest release](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest).
+1. Download `f1_calendar.zip` from the [latest release](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest).
 2. Unzip it into `config/custom_components/f1_calendar/`.
+3. Restart Home Assistant.
+
+### Removing
+
+1. Go to **Settings → Devices & services → F1 Race Calendar**, open each calendar's three-dot menu and choose **Delete**. This also removes its saved schedule.
+2. In **Settings → Marketplace**, open **F1 Race Calendar** and remove it. For a manual install, delete `config/custom_components/f1_calendar/` instead.
 3. Restart Home Assistant.
 
 ## ⚙️ Setup
