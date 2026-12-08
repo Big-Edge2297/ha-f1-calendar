@@ -26,6 +26,6 @@ Delete any section that has nothing in it.
 
 ## ⬆️ How to update
 
-Open **Settings → Marketplace** (or HACS on Home Assistant 2026.10 and older), update **F1 Race Calendar**, then restart Home Assistant if asked.
+Open **Settings → Marketplace**, update **F1 Race Calendar**, then restart Home Assistant.
 
 **Requires Home Assistant 2026.3 or newer.**
