@@ -2,7 +2,7 @@
 
 <p align="center">
 
-[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Big-Edge2297&repository=ha-f1-calendar&category=integration)
 [![GitHub release](https://img.shields.io/github/v/release/Big-Edge2297/ha-f1-calendar?style=flat-square)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/total?style=flat-square&label=downloads)](https://github.com/Big-Edge2297/ha-f1-calendar/releases)
 [![Latest release downloads](https://img.shields.io/github/downloads/Big-Edge2297/ha-f1-calendar/latest/total?style=flat-square&label=latest%20release)](https://github.com/Big-Edge2297/ha-f1-calendar/releases/latest)
