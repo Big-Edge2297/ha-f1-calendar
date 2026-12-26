@@ -33,5 +33,10 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements_test.txt
 
+      # The test package doesn't pin the Bluetooth library, and habluetooth 10
+      # breaks its test setup. Install the version that Home Assistant pins.
+      - name: The Bluetooth library version that Home Assistant pins
+        run: pip install -c "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')" habluetooth
+
       - name: Run tests
         run: python -m pytest
